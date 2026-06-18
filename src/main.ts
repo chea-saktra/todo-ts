@@ -24,6 +24,7 @@ function render() {
     const li = document.createElement("li");
     const checkBox = document.createElement("input");
     const span = document.createElement("span");
+    const action = document.createElement("div");
     const editButton = document.createElement("button");
     const deleteButton = document.createElement("button");
 
@@ -32,15 +33,15 @@ function render() {
     checkBox.dataset.action = "toggle";
     checkBox.checked = todo.completed;
     span.textContent = todo.text;
+    span.classList.toggle("completed", todo.completed);
+    action.classList.add("actions");
     editButton.textContent = "Edit";
     editButton.dataset.action = "edit";
     deleteButton.textContent = "Delete";
     deleteButton.dataset.action = "delete";
 
-    li.appendChild(checkBox);
-    li.appendChild(span);
-    li.appendChild(editButton);
-    li.appendChild(deleteButton);
+    action.append(editButton, deleteButton);
+    li.append(checkBox, span, action);
     list.appendChild(li);
   });
 }
