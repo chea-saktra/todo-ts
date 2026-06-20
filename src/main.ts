@@ -22,6 +22,7 @@ function render() {
   list.innerHTML = "";
   todos.forEach((todo) => {
     const li = document.createElement("li");
+    const content = document.createElement("div");
     const checkBox = document.createElement("input");
     const span = document.createElement("span");
     const action = document.createElement("div");
@@ -29,6 +30,7 @@ function render() {
     const deleteButton = document.createElement("button");
 
     li.dataset.id = todo.id.toString();
+    content.classList.add("content");
     checkBox.type = "checkbox";
     checkBox.dataset.action = "toggle";
     checkBox.checked = todo.completed;
@@ -40,8 +42,9 @@ function render() {
     deleteButton.textContent = "Delete";
     deleteButton.dataset.action = "delete";
 
+    content.append(checkBox, span);
     action.append(editButton, deleteButton);
-    li.append(checkBox, span, action);
+    li.append(content, action);
     list.appendChild(li);
   });
 }
