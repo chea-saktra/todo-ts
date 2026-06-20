@@ -55,13 +55,13 @@ body {
   font-family: Cambria, Cochin, Georgia, Times, "Times New Roman", serif;
 }
 header {
-  font-size: clamp(1.75rem, 5vw, 2.25rem);
+  font-size: clamp(1.75rem, 5vw, 2rem);
   color: var(--color-text-primary);
   margin-bottom: var(--spacing-lg);
   font-weight: var(--font-weight-bold);
 }
 main {
-  width: 100%;
+  width: clamp(400px, 90vw, 1200px);
   background-color: var(--color-surface);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
@@ -80,7 +80,7 @@ form {
 form input {
   flex: 1;
   padding: var(--spacing-lg);
-  font-size: clamp(0.875rem, 2vw, 1.5rem);
+  font-size: clamp(0.875rem, 2vw, 1.25rem);
 
   border: 2px solid #e5e7eb;
   border-radius: var(--spacing-sm);
@@ -96,7 +96,8 @@ form input:focus {
 }
 
 form button {
-  font-size: clamp(0.875rem, 2vw, 1.5rem);
+  font: inherit;
+  font-size: clamp(0.875rem, 2vw, 1.25rem);
   padding: var(--spacing-lg);
   background-color: var(--color-primary);
   color: var(--color-surface);
@@ -119,8 +120,8 @@ form button:active {
 }
 main ul {
   list-style-type: none;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
   gap: var(--spacing-lg);
 }
 ul li {
@@ -140,6 +141,9 @@ ul li {
     box-shadow 0.3s,
     border 0.3s;
 }
+ul li:nth-child(odd):last-child {
+  grid-column: 1 / -1;
+}
 li:hover {
   background-color: var(--color-background);
   box-shadow: var(--shadow-md);
@@ -156,8 +160,8 @@ li .content {
   gap: var(--spacing-lg);
 }
 li input[type="checkbox"] {
-  width: clamp(1rem, 2vw, 1.5rem);
-  height: clamp(1rem, 2vw, 1.5rem);
+  width: clamp(1rem, 2vw, 1.25rem);
+  height: clamp(1rem, 2vw, 1.25rem);
   cursor: pointer;
 }
 li span {
@@ -174,7 +178,7 @@ li span {
 li .actions {
   display: flex;
   justify-content: flex-end;
-  gap: var(--spacing-sm);
+  gap: var(--spacing-md);
 }
 li button[data-action="delete"],
 li button[data-action="edit"] {
@@ -219,13 +223,6 @@ li button[data-action="delete"]:active {
 /* Tablet  */
 
 @media (min-width: 600px) {
-  body {
-    padding: var(--spacing-2xl);
-  }
-  main {
-    width: min(540px, 100%);
-    padding: var(--spacing-xl);
-  }
   form {
     flex-direction: row;
     gap: var(--spacing-sm);
