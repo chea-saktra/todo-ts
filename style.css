@@ -78,6 +78,7 @@ form {
   gap: var(--spacing-lg);
 }
 form input {
+  flex: 1;
   padding: var(--spacing-lg);
   font-size: clamp(0.875rem, 2vw, 1.5rem);
 
@@ -213,4 +214,30 @@ li button[data-action="delete"]:active {
   transform: scale(0.8);
   background-color: var(--color-danger);
   color: white;
+}
+
+/* Tablet  */
+
+@media (min-width: 600px) {
+  body {
+    padding: var(--spacing-2xl);
+  }
+  main {
+    width: min(540px, 100%);
+    padding: var(--spacing-xl);
+  }
+  form {
+    flex-direction: row;
+    gap: var(--spacing-sm);
+    align-items: center;
+  }
+  form button {
+    padding: var(--spacing-lg);
+    white-space: nowrap;
+  }
+  ul li {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
 }
