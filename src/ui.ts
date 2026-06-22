@@ -16,8 +16,10 @@ export function render(todos: Todo[]) {
     li.dataset.id = todo.id;
     content.classList.add("content");
     checkbox.type = "checkbox";
-    checkbox.classList.toggle("completed", todo.completed);
+    checkbox.dataset.action = "toggle";
+    checkbox.checked = todo.completed;
     span.textContent = todo.text;
+    span.classList.toggle("completed", todo.completed);
     action.classList.add("actions");
     editButton.dataset.action = "edit";
     editButton.textContent = "Edit";

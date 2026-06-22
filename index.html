@@ -23,7 +23,7 @@
   </head>
   <body>
     <header>
-      <h1>TODO APP</h1>
+      <h1>Todo App</h1>
     </header>
     <main>
       <form id="todo-form">
@@ -36,6 +36,11 @@
         />
         <button id="add-task" type="submit">Add Task</button>
       </form>
+      <nav aria-label="Todo filters" id="filters">
+        <button data-filter="all">All</button>
+        <button data-filter="active">Active</button>
+        <button data-filter="completed">Completed</button>
+      </nav>
       <ul id="todo-list"></ul>
     </main>
     <script type="module" src="./dist/main.js"></script>

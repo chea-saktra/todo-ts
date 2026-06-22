@@ -1,16 +1,18 @@
 import { loadTodo, saveTodos } from "./storage.js";
-import { addTodo, deleteTodo, toggle } from "./todo.js";
-import type { Todo } from "./types.js";
+import { addTodo, deleteTodo, getFilteredTodos, toggleTodo } from "./todo.js";
+import type { Todo, FilterType } from "./types.js";
 import { render } from "./ui.js";
+
 const input = document.getElementById("todo-input") as HTMLInputElement;
 const addButton = document.getElementById("add-task") as HTMLButtonElement;
 const list = document.getElementById("todo-list") as HTMLUListElement;
+const filterButton = document.querySelectorAll("[data-filter]");
 
 let todos: Todo[] = loadTodo();
-
+let currentFilter: FilterType = "all";
 function update() {
   saveTodos(todos);
-  render(todos);
+  render(getFilteredTodos(todos, currentFilter));
 }
 
 addButton.addEventListener("click", (e: Event) => {
@@ -24,6 +26,19 @@ addButton.addEventListener("click", (e: Event) => {
     alert("Pleace Input Text...");
   }
 });
+
+filterButton.forEach((btn) =>
+  btn.addEventListener("click", () => {
+    const value = btn.getAttribute("data-filter") as FilterType;
+
+    currentFilter = value;
+    filterButton.forEach((b) => b.classList.remove("active"));
+
+    btn.classList.add("active");
+
+    update();
+  }),
+);
 
 list.addEventListener("click", (e: Event) => {
   const target = e.target as HTMLElement;
@@ -43,7 +58,7 @@ list.addEventListener("click", (e: Event) => {
       todos = deleteTodo(todos, id);
       break;
     case "toggle":
-      todos = toggle(todos, id);
+      todos = toggleTodo(todos, id);
       break;
 
     case "edit":
